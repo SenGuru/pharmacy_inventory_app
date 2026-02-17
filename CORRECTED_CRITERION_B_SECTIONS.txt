@@ -1,0 +1,158 @@
+================================================================================
+CORRECTED SECTIONS FOR CRITERION B DOCUMENT
+================================================================================
+Copy and paste these sections into your document maintaining the same table format
+================================================================================
+
+================================================================================
+1. PRODUCT DEVELOPMENT PLAN (Page 9)
+================================================================================
+
+Replace the entire table with this content (keep same 2-column table format):
+
+Feature/Component | Timeline
+------------------|----------
+Security System / PIN Authentication | 1 week - Implement 4-digit PIN setup and lock screen using SharedPreferences for secure local storage. Include PIN validation, error handling, and PIN reset functionality.
+
+Cloud Database Setup / Google Sheets Integration | 1 week - Set up Google Sheets API backend using gsheets package. Configure Service Account authentication, create Products and Transactions sheets with proper schema (851 products, 2000 transactions). Implement real-time synchronization.
+
+Main Functions (Add, View, Transaction, History) | 2 weeks - Core CRUD operations integrated with Google Sheets API. View Products screen displays all 851 items with search/filter. Add Product screen validates input and appends to sheet. Transaction Processing calculates totals and updates both sheets. Sales History retrieves transaction records with date filtering.
+
+User Interface Design | 1 week - Material Design principles with custom color scheme. Home screen dashboard with 4 main action cards. Responsive layouts for all screens. Loading indicators for API calls. Error handling dialogs for network issues.
+
+Testing & Debugging | 1 week - Unit testing for Google Sheets API integration, PIN authentication logic, and business calculations. Integration testing for complete user flows. Performance testing with large dataset (851+ products). Bug fixes and optimization.
+
+
+================================================================================
+2. ACTION TEST PLAN (Pages 9-10)
+================================================================================
+
+Add these NEW test cases at the TOP of your existing table:
+
+Test Case | Expected Result | Actual Result
+----------|-----------------|---------------
+Launch app for first time → Should display PIN Setup screen | PIN Setup screen appears with "Create a 4-digit PIN" title, numpad, and step 1/2 indicator | [To be tested]
+
+Enter 4-digit PIN → Tap Continue → Re-enter same PIN → Confirm | PIN is saved to SharedPreferences, navigates to Home screen, shows success message | [To be tested]
+
+Enter 4-digit PIN → Tap Continue → Re-enter DIFFERENT PIN | Error message "PINs do not match, please try again", returns to step 1 | [To be tested]
+
+Close and reopen app after PIN setup | PIN Lock screen appears with "Enter your PIN" title and numpad | [To be tested]
+
+On PIN Lock screen → Enter correct 4-digit PIN | App unlocks and navigates to Home screen | [To be tested]
+
+On PIN Lock screen → Enter incorrect PIN | Error message "Incorrect PIN, please try again" displays in red, input clears | [To be tested]
+
+Check Google Sheets connectivity on app launch | App successfully connects to spreadsheet ID: 1IWa3LaM7Iryfv6h379DGvwyhWD67NWh63jrp1y4qRAM, loads Products and Transactions sheets | [To be tested]
+
+
+THEN UPDATE these EXISTING test cases (find and replace the text):
+
+FIND: "pharmacy.db SQLite file"
+REPLACE WITH: "Google Sheets cloud database"
+
+FIND: "SQLite database"
+REPLACE WITH: "Google Sheets Products sheet"
+
+FIND: "SQLite transaction table"
+REPLACE WITH: "Google Sheets Transactions sheet"
+
+Example of updated existing test case:
+OLD: "Navigate to View Products → Check if data loads from pharmacy.db SQLite file"
+NEW: "Navigate to View Products → Check if data loads from Google Sheets cloud database"
+
+
+================================================================================
+3. INPUT DATA SECTION (Page 8)
+================================================================================
+
+Update the table rows that mention database locations:
+
+FIND these rows and UPDATE:
+
+OLD:
+Data Type: Product Information
+Source/Location: SQLite database (pharmacy.db) - Products table
+
+NEW:
+Data Type: Product Information
+Source/Location: Google Sheets cloud database - Products sheet (Spreadsheet ID: 1IWa3LaM7Iryfv6h379DGvwyhWD67NWh63jrp1y4qRAM)
+
+---
+
+OLD:
+Data Type: Transaction Records
+Source/Location: SQLite database (pharmacy.db) - Transactions table
+
+NEW:
+Data Type: Transaction Records
+Source/Location: Google Sheets cloud database - Transactions sheet (Spreadsheet ID: 1IWa3LaM7Iryfv6h379DGvwyhWD67NWh63jrp1y4qRAM)
+
+---
+
+ADD NEW ROW (if table allows):
+Data Type: PIN Authentication
+Source/Location: Local device storage - SharedPreferences (4-digit encrypted PIN)
+
+
+================================================================================
+4. TECHNICAL SPECIFICATIONS / TOOLS USED (Update if mentioned)
+================================================================================
+
+FIND: "SQLite database"
+REPLACE WITH: "Google Sheets API with gsheets package (Python/Dart integration)"
+
+ADD to tools/packages list:
+- Google Sheets API (Backend database)
+- gsheets package (Data synchronization)
+- SharedPreferences (Secure PIN storage)
+- Service Account Authentication (Secure API access)
+
+
+================================================================================
+5. DATA STRUCTURE / DATABASE SCHEMA (If you have this section)
+================================================================================
+
+Products Sheet Schema:
+- Row Number (Implicit) - INTEGER - Primary Key
+- name - TEXT
+- quantity - INTEGER
+- price - REAL
+- category - TEXT
+- last_updated - TEXT (DATETIME format: YYYY-MM-DD HH:MM:SS)
+
+Total Records: 851 products
+Categories: Tablet, Syrup, Capsule, Injection
+
+Transactions Sheet Schema:
+- Row Number (Implicit) - INTEGER - Primary Key
+- product_id - INTEGER - Foreign Key (references Products row number)
+- quantity_sold - INTEGER
+- total_amount - REAL
+- transaction_date - TEXT (DATETIME format: YYYY-MM-DD HH:MM:SS)
+
+Total Records: 2000 transactions
+Relationship: One-to-Many (1 Product can have many Transactions)
+
+
+================================================================================
+NOTES FOR IMPLEMENTATION:
+================================================================================
+
+1. Keep ALL existing formatting (fonts, colors, table borders, spacing)
+2. Keep ALL existing images/screenshots
+3. Only replace the TEXT content as specified above
+4. Maintain same table column widths
+5. Keep same page layout and structure
+
+6. Double-check these key changes:
+   ✓ All "SQLite" → "Google Sheets"
+   ✓ All "pharmacy.db" → "Spreadsheet ID: 1IWa3LaM7Iryfv6h379DGvwyhWD67NWh63jrp1y4qRAM"
+   ✓ Added 7 new PIN authentication test cases
+   ✓ Added 1 Google Sheets connectivity test case
+   ✓ Updated Product Development Plan with 2 new components (PIN + Google Sheets)
+   ✓ Updated Input Data section with correct locations
+
+================================================================================
+END OF CORRECTIONS
+================================================================================

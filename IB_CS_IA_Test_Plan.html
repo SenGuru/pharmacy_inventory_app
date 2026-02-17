@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IB CS IA - Test Plan for Pharmacy Inventory Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-left: 5px solid #3498db;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+        .test-id {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .normal {
+            background-color: #d4edda;
+        }
+        .boundary {
+            background-color: #fff3cd;
+        }
+        .erroneous {
+            background-color: #f8d7da;
+        }
+        .integration {
+            background-color: #d1ecf1;
+        }
+        .usability {
+            background-color: #e7e7ff;
+        }
+        .edge-case {
+            background-color: #ffe7d1;
+        }
+        .overview {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .summary-table {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<h1>IB Computer Science IA - Test Plan</h1>
+<h2>Pharmacy Inventory Management System</h2>
+
+<div class="overview">
+    <p><strong>Application Name:</strong> Pharmacy Inventory Management App</p>
+    <p><strong>Platform:</strong> Flutter Mobile Application (Android/iOS)</p>
+    <p><strong>Database:</strong> SQLite Local Storage</p>
+    <p><strong>Testing Period:</strong> [Insert Your Dates]</p>
+    <p><strong>Tester:</strong> [Your Name]</p>
+</div>
+
+<h2>Test Plan Overview</h2>
+<p>This test plan encompasses comprehensive testing of all major features of the Pharmacy Inventory Management System. Tests are categorized into Normal, Boundary, and Erroneous data types to ensure robust validation and error handling.</p>
+
+<h2>SECTION 1: ADD PRODUCT FEATURE</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="normal">
+            <td class="test-id">T01</td>
+            <td>Normal</td>
+            <td>Name: "Paracetamol"<br>Qty: 100<br>Price: 5.50<br>Category: "Pain Relief"</td>
+            <td>Product added successfully<br>Success message displayed<br>Returns to home screen</td>
+            <td>Product appears in database<br>All fields saved correctly</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T02</td>
+            <td>Boundary</td>
+            <td>Name: "A"<br>Qty: 1<br>Price: 0.01<br>Category: "Test"</td>
+            <td>Product added with minimum values</td>
+            <td>Accepts single character and minimum numeric values</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T03</td>
+            <td>Boundary</td>
+            <td>Name: 50 characters<br>Qty: 999999<br>Price: 999999.99</td>
+            <td>Product added with maximum values</td>
+            <td>Accepts large values without overflow</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T04</td>
+            <td>Erroneous</td>
+            <td>Name: "" (empty)<br>Qty: 100<br>Price: 5.50</td>
+            <td>Error: "Product name is required"</td>
+            <td>Form validation prevents submission</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T05</td>
+            <td>Erroneous</td>
+            <td>Name: "Aspirin"<br>Qty: -10<br>Price: 5.50</td>
+            <td>Error: "Quantity must be positive"</td>
+            <td>Negative numbers rejected</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T06</td>
+            <td>Erroneous</td>
+            <td>Name: "Aspirin"<br>Qty: 100<br>Price: -5.50</td>
+            <td>Error: "Price must be positive"</td>
+            <td>Negative price rejected</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T07</td>
+            <td>Erroneous</td>
+            <td>Name: "Aspirin"<br>Qty: "abc"<br>Price: 5.50</td>
+            <td>Error: "Invalid quantity format"</td>
+            <td>Non-numeric input rejected</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T08</td>
+            <td>Erroneous</td>
+            <td>Name: "Aspirin"<br>Qty: 100<br>Price: "xyz"</td>
+            <td>Error: "Invalid price format"</td>
+            <td>Non-numeric price rejected</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>SECTION 2: VIEW/EDIT PRODUCT FEATURE</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="normal">
+            <td class="test-id">T09</td>
+            <td>Normal</td>
+            <td>View products when 5+ exist</td>
+            <td>Display list of all products with details</td>
+            <td>All products visible, scrollable list</td>
+        </tr>
+        <tr class="normal">
+            <td class="test-id">T10</td>
+            <td>Normal</td>
+            <td>Search: "Para"</td>
+            <td>Display products matching "Paracetamol"</td>
+            <td>Search filters list correctly</td>
+        </tr>
+        <tr class="normal">
+            <td class="test-id">T11</td>
+            <td>Normal</td>
+            <td>Edit existing product<br>Change Qty: 100→150</td>
+            <td>Product updated<br>Timestamp updated</td>
+            <td>Database reflects new quantity</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T12</td>
+            <td>Boundary</td>
+            <td>View products when 0 exist</td>
+            <td>Display "No products found" message</td>
+            <td>Empty state handled gracefully</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T13</td>
+            <td>Boundary</td>
+            <td>Search: "ZZZZZ" (no match)</td>
+            <td>Display "No results found"</td>
+            <td>Non-matching search handled</td>
+        </tr>
+        <tr class="normal">
+            <td class="test-id">T14</td>
+            <td>Normal</td>
+            <td>Delete product with ID 5</td>
+            <td>Product removed from list<br>Confirmation dialog shown</td>
+            <td>Product deleted from database</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T15</td>
+            <td>Erroneous</td>
+            <td>Edit product - set Qty to -20</td>
+            <td>Error: "Quantity must be positive"</td>
+            <td>Validation prevents negative values</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T16</td>
+            <td>Erroneous</td>
+            <td>Edit product - set name to empty</td>
+            <td>Error: "Name cannot be empty"</td>
+            <td>Cannot save empty name</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>SECTION 3: TRANSACTION FEATURE</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="normal">
+            <td class="test-id">T17</td>
+            <td>Normal</td>
+            <td>Product: "Aspirin" (stock: 100)<br>Qty Sold: 20</td>
+            <td>Transaction created<br>Stock reduced to 80<br>Total amount calculated</td>
+            <td>Database updated correctly<br>Transaction recorded</td>
+        </tr>
+        <tr class="normal">
+            <td class="test-id">T18</td>
+            <td>Normal</td>
+            <td>Product: "Paracetamol" (price: 5.50)<br>Qty: 10</td>
+            <td>Total displayed: 55.00</td>
+            <td>Correct calculation (5.50 × 10)</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T19</td>
+            <td>Boundary</td>
+            <td>Product: "Aspirin" (stock: 100)<br>Qty Sold: 100</td>
+            <td>Transaction successful<br>Stock reduced to 0</td>
+            <td>Can sell entire stock</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T20</td>
+            <td>Boundary</td>
+            <td>Product: "Aspirin" (stock: 1)<br>Qty Sold: 1</td>
+            <td>Transaction successful<br>Stock reduced to 0</td>
+            <td>Minimum quantity transaction works</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T21</td>
+            <td>Erroneous</td>
+            <td>Product: "Aspirin" (stock: 50)<br>Qty Sold: 100</td>
+            <td>Error: "Insufficient stock"<br>Transaction rejected</td>
+            <td>Prevents overselling</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T22</td>
+            <td>Erroneous</td>
+            <td>Product: Not selected<br>Qty Sold: 10</td>
+            <td>Error: "Please select a product"</td>
+            <td>Validates product selection</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T23</td>
+            <td>Erroneous</td>
+            <td>Product: "Aspirin"<br>Qty Sold: 0</td>
+            <td>Error: "Quantity must be greater than 0"</td>
+            <td>Zero quantity rejected</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T24</td>
+            <td>Erroneous</td>
+            <td>Product: "Aspirin"<br>Qty Sold: -5</td>
+            <td>Error: "Invalid quantity"</td>
+            <td>Negative quantity rejected</td>
+        </tr>
+        <tr class="erroneous">
+            <td class="test-id">T25</td>
+            <td>Erroneous</td>
+            <td>Product: "Aspirin"<br>Qty Sold: "abc"</td>
+            <td>Error: "Please enter a valid number"</td>
+            <td>Non-numeric input rejected</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>SECTION 4: TRANSACTION HISTORY FEATURE</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="normal">
+            <td class="test-id">T26</td>
+            <td>Normal</td>
+            <td>View history with 10+ transactions</td>
+            <td>Display list of all transactions with:<br>- Product name<br>- Quantity sold<br>- Total amount<br>- Date/time</td>
+            <td>All transactions visible, sorted by date</td>
+        </tr>
+        <tr class="normal">
+            <td class="test-id">T27</td>
+            <td>Normal</td>
+            <td>View transaction details<br>Transaction ID: 5</td>
+            <td>Display full transaction information</td>
+            <td>All fields displayed correctly</td>
+        </tr>
+        <tr class="boundary">
+            <td class="test-id">T28</td>
+            <td>Boundary</td>
+            <td>View history when 0 transactions exist</td>
+            <td>Display "No transactions found" message</td>
+            <td>Empty state handled gracefully</td>
+        </tr>
+        <tr class="normal">
+            <td class="test-id">T29</td>
+            <td>Normal</td>
+            <td>Verify transaction after T17<br>(Aspirin sale)</td>
+            <td>Transaction appears in history<br>Shows: Aspirin, Qty: 20, Amount: [calculated]</td>
+            <td>Transaction properly recorded and retrievable</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>SECTION 5: DATABASE & DATA PERSISTENCE</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="integration">
+            <td class="test-id">T30</td>
+            <td>Integration</td>
+            <td>Add 3 products<br>Close app<br>Reopen app</td>
+            <td>All 3 products still visible</td>
+            <td>Data persists across sessions</td>
+        </tr>
+        <tr class="integration">
+            <td class="test-id">T31</td>
+            <td>Integration</td>
+            <td>Complete transaction<br>Close app<br>Reopen app</td>
+            <td>Transaction appears in history</td>
+            <td>Transaction data persists</td>
+        </tr>
+        <tr class="integration">
+            <td class="test-id">T32</td>
+            <td>Integration</td>
+            <td>Edit product<br>Perform transaction<br>Check stock</td>
+            <td>Stock reflects both edit and transaction</td>
+            <td>Multiple operations maintain data integrity</td>
+        </tr>
+        <tr class="integration">
+            <td class="test-id">T33</td>
+            <td>System</td>
+            <td>Complete full workflow:<br>1. Add product<br>2. View product<br>3. Transaction<br>4. View history</td>
+            <td>All operations successful<br>Data consistent across screens</td>
+            <td>End-to-end workflow functions correctly</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>SECTION 6: UI/UX & NAVIGATION</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="usability">
+            <td class="test-id">T34</td>
+            <td>Usability</td>
+            <td>Navigate: Home → Add Product → Home</td>
+            <td>Returns to home screen</td>
+            <td>Navigation works correctly</td>
+        </tr>
+        <tr class="usability">
+            <td class="test-id">T35</td>
+            <td>Usability</td>
+            <td>Navigate: Home → View Products → Edit → Back</td>
+            <td>Returns to products list</td>
+            <td>Back navigation maintains state</td>
+        </tr>
+        <tr class="usability">
+            <td class="test-id">T36</td>
+            <td>Usability</td>
+            <td>Tap "Add Product" card on home</td>
+            <td>Opens Add Product screen</td>
+            <td>All 4 menu cards functional</td>
+        </tr>
+        <tr class="usability">
+            <td class="test-id">T37</td>
+            <td>Responsive</td>
+            <td>Test on different screen sizes</td>
+            <td>UI adapts properly<br>No overflow errors</td>
+            <td>ScreenUtil working correctly</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>SECTION 7: ERROR HANDLING & EDGE CASES</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 8%;">Test ID</th>
+            <th style="width: 12%;">Test Type</th>
+            <th style="width: 30%;">Input Data</th>
+            <th style="width: 30%;">Expected Output</th>
+            <th style="width: 20%;">Success Criteria</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="edge-case">
+            <td class="test-id">T38</td>
+            <td>Edge Case</td>
+            <td>Add product with very long name (200 chars)</td>
+            <td>Either accepts or shows character limit error</td>
+            <td>Handles long inputs gracefully</td>
+        </tr>
+        <tr class="edge-case">
+            <td class="test-id">T39</td>
+            <td>Edge Case</td>
+            <td>Add product with special characters: "Aspirin™ 500mg (Pack-12)"</td>
+            <td>Product added with special chars preserved</td>
+            <td>Special characters handled</td>
+        </tr>
+        <tr class="edge-case">
+            <td class="test-id">T40</td>
+            <td>Edge Case</td>
+            <td>Rapid button presses (submit form 5x quickly)</td>
+            <td>Only 1 product added<br>No duplicates</td>
+            <td>Prevents duplicate submissions</td>
+        </tr>
+        <tr class="edge-case">
+            <td class="test-id">T41</td>
+            <td>Error Handling</td>
+            <td>Database connection failure simulation</td>
+            <td>Displays error message<br>App doesn't crash</td>
+            <td>Graceful error handling</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Test Execution Summary</h2>
+
+<table class="summary-table">
+    <thead>
+        <tr>
+            <th style="width: 30%;">Test Category</th>
+            <th style="width: 15%;">Total Tests</th>
+            <th style="width: 15%;">Passed</th>
+            <th style="width: 15%;">Failed</th>
+            <th style="width: 25%;">Pass Rate (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Add Product</strong></td>
+            <td style="text-align: center;">8</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td><strong>View/Edit Product</strong></td>
+            <td style="text-align: center;">8</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td><strong>Transaction</strong></td>
+            <td style="text-align: center;">9</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td><strong>Transaction History</strong></td>
+            <td style="text-align: center;">4</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td><strong>Database & Persistence</strong></td>
+            <td style="text-align: center;">4</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td><strong>UI/UX & Navigation</strong></td>
+            <td style="text-align: center;">4</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td><strong>Error Handling & Edge Cases</strong></td>
+            <td style="text-align: center;">4</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr style="background-color: #3498db; color: white; font-weight: bold;">
+            <td><strong>TOTAL</strong></td>
+            <td style="text-align: center;"><strong>41</strong></td>
+            <td style="text-align: center;"><strong>-</strong></td>
+            <td style="text-align: center;"><strong>-</strong></td>
+            <td style="text-align: center;"><strong>-</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Test Execution Record Template</h2>
+
+<p>For each test executed, record the following information:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 10%;">Test ID</th>
+            <th style="width: 15%;">Date Tested</th>
+            <th style="width: 35%;">Actual Output</th>
+            <th style="width: 15%;">Status</th>
+            <th style="width: 25%;">Notes/Issues</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>T01</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>T02</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="5" style="text-align: center; font-style: italic; color: #7f8c8d;">Continue for all 41 tests...</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Testing Methodology</h2>
+
+<h3>Test Data Categories:</h3>
+<ul>
+    <li><strong>Normal Data:</strong> Valid, expected inputs that the system should handle successfully</li>
+    <li><strong>Boundary Data:</strong> Edge cases including minimum and maximum values</li>
+    <li><strong>Erroneous Data:</strong> Invalid inputs that should be rejected with appropriate error messages</li>
+</ul>
+
+<h3>Testing Approach:</h3>
+<ol>
+    <li>Unit Testing: Testing individual functions and methods</li>
+    <li>Integration Testing: Testing how components work together</li>
+    <li>System Testing: Testing the complete application workflow</li>
+    <li>User Acceptance Testing: Validating user experience and usability</li>
+</ol>
+
+<h3>Pass/Fail Criteria:</h3>
+<ul>
+    <li><strong>Pass:</strong> Actual output matches expected output exactly</li>
+    <li><strong>Fail:</strong> Any deviation from expected output, including crashes, incorrect data, or missing error messages</li>
+</ul>
+
+<h2>Test Coverage Summary</h2>
+<p>This test plan provides comprehensive coverage of:</p>
+<ul>
+    <li>All CRUD operations (Create, Read, Update, Delete)</li>
+    <li>Input validation and error handling</li>
+    <li>Data persistence and database integrity</li>
+    <li>User interface and navigation flows</li>
+    <li>Edge cases and boundary conditions</li>
+    <li>System integration and end-to-end workflows</li>
+</ul>
+
+<p style="margin-top: 40px; font-style: italic; color: #7f8c8d;">
+    <strong>Note:</strong> This test plan should be executed systematically, with all results documented in the Test Execution Record. Any failures should be investigated, fixed, and retested before final submission.
+</p>
+
+</body>
+</html>

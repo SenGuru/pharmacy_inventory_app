@@ -1,0 +1,63 @@
+@startuml Pharmacy Inventory Database
+
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <b><color:red>x</color></b>
+!define foreign_key(x) <color:blue>x</color>
+!define not_null(x) <b>x</b>
+
+hide methods
+hide stereotypes
+
+' Products Table
+table(products) {
+  primary_key(id) : INTEGER <<PK>> <<AI>>
+  --
+  not_null(name) : TEXT
+  not_null(quantity) : INTEGER
+  not_null(price) : REAL
+  category : TEXT
+  last_updated : TEXT
+}
+
+' Transactions Table
+table(transactions) {
+  primary_key(id) : INTEGER <<PK>> <<AI>>
+  --
+  foreign_key(product_id) : INTEGER <<FK>>
+  not_null(quantity_sold) : INTEGER
+  not_null(total_amount) : REAL
+  not_null(transaction_date) : TEXT
+}
+
+' Relationships
+products "1" -- "0..*" transactions : product_id
+
+note right of products
+  **Primary Table**
+  Stores all pharmacy inventory items
+
+  Constraints:
+  - name cannot be null
+  - quantity cannot be negative
+  - price cannot be negative
+  - last_updated tracks modifications
+end note
+
+note right of transactions
+  **Transaction Log**
+  Records all sales transactions
+
+  Business Rules:
+  - Decreases product quantity on insert
+  - Validates sufficient stock before sale
+  - Cannot sell more than available quantity
+  - Foreign key to products table
+end note
+
+note bottom of transactions
+  **Database File:** pharmacy.db
+  **Location:** Device app directory
+  **Version:** 1
+end note
+
+@enduml

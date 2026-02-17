@@ -1,0 +1,178 @@
+// Pharmacy Inventory App Workflow
+digraph {
+	nodesep=0.8 rankdir=TB ranksep=0.8 splines=ortho
+	node [fontname=Arial fontsize=11 shape=box style="rounded,filled"]
+	graph [bgcolor=white dpi=300]
+	start [label="App Launch
+Start" fillcolor=lightgreen shape=box style="rounded,filled"]
+	init [label="Initialize App
+ScreenUtil & MaterialApp" fillcolor=wheat shape=box style="rounded,filled"]
+	home [label="HOME SCREEN
+4 Menu Options" fillcolor=skyblue shape=box style="rounded,filled"]
+	start -> init
+	init -> home
+	v1 [label="Products List
+Screen" fillcolor=lightcyan shape=box style="rounded,filled"]
+	v2 [label="Load Products
+from Database" fillcolor=wheat shape=box style="rounded,filled"]
+	v3 [label="Products
+Exist?" fillcolor=lightyellow shape=diamond style=filled]
+	v4 [label="Display Product List
++ Search Bar" fillcolor=lightcyan shape=box style="rounded,filled"]
+	v5 [label="Search Products
+by Name/Category" fillcolor=wheat shape=box style="rounded,filled"]
+	v6 [label="No Products Found" fillcolor=lightcoral shape=box style="rounded,filled"]
+	subgraph cluster_view {
+		color=blue label="VIEW PRODUCTS FLOW" style=rounded
+		v1 -> v2
+		v2 -> v3
+		v3 -> v4 [label=Yes]
+		v3 -> v6 [label=No]
+		v4 -> v5 [label=Search]
+		v5 -> v4
+	}
+	e1 [label="Edit Product
+Screen" fillcolor=lightcyan shape=box style="rounded,filled"]
+	e2 [label="Modify Product
+Details" fillcolor=wheat shape=box style="rounded,filled"]
+	e3 [label="Form
+Valid?" fillcolor=lightyellow shape=diamond style=filled]
+	e4 [label="Show Validation
+Error" fillcolor=lightcoral shape=box style="rounded,filled"]
+	e5 [label="Update Product
+in Database" fillcolor=lightgreen shape=cylinder style=filled]
+	e6 [label="Show Success
+Message" fillcolor=palegreen shape=box style="rounded,filled"]
+	e7 [label="Reload Products" fillcolor=wheat shape=box style="rounded,filled"]
+	subgraph cluster_edit {
+		color=blue label="EDIT PRODUCT FLOW" style=rounded
+		e1 -> e2
+		e2 -> e3
+		e3 -> e4 [label=No]
+		e4 -> e2
+		e3 -> e5 [label=Yes]
+		e5 -> e6
+		e6 -> e7
+	}
+	d1 [label="Confirm
+Delete?" fillcolor=lightyellow shape=diamond style=filled]
+	d2 [label="Delete Product
+from Database" fillcolor=lightgreen shape=cylinder style=filled]
+	d3 [label="Show Success
+Message" fillcolor=palegreen shape=box style="rounded,filled"]
+	d4 [label="Reload Products" fillcolor=wheat shape=box style="rounded,filled"]
+	subgraph cluster_delete {
+		color=blue label="DELETE PRODUCT FLOW" style=rounded
+		d1 -> d2 [label=Yes]
+		d1 -> v4 [label=No]
+		d2 -> d3
+		d3 -> d4
+	}
+	a1 [label="Add Product
+Screen" fillcolor=lightcyan shape=box style="rounded,filled"]
+	a2 [label="Display Form
+Name, Qty, Price, Category" fillcolor=lightcyan shape=box style="rounded,filled"]
+	a3 [label="User Enters
+Product Details" fillcolor=wheat shape=box style="rounded,filled"]
+	a4 [label="Input
+Valid?" fillcolor=lightyellow shape=diamond style=filled]
+	a5 [label="Show Validation
+Error" fillcolor=lightcoral shape=box style="rounded,filled"]
+	a6 [label="Create Product
+Object" fillcolor=wheat shape=box style="rounded,filled"]
+	a7 [label="Insert into
+Database" fillcolor=lightgreen shape=cylinder style=filled]
+	a8 [label="Show Success
+Message" fillcolor=palegreen shape=box style="rounded,filled"]
+	subgraph cluster_add {
+		color=green label="ADD PRODUCT FLOW" style=rounded
+		a1 -> a2
+		a2 -> a3
+		a3 -> a4
+		a4 -> a5 [label=No]
+		a5 -> a3
+		a4 -> a6 [label=Yes]
+		a6 -> a7
+		a7 -> a8
+	}
+	t1 [label="Transaction
+Screen" fillcolor=lightcyan shape=box style="rounded,filled"]
+	t2 [label="Load Products
+from Database" fillcolor=wheat shape=box style="rounded,filled"]
+	t3 [label="Display Product
+Dropdown + Qty Field" fillcolor=lightcyan shape=box style="rounded,filled"]
+	t4 [label="Product
+Selected?" fillcolor=lightyellow shape=diamond style=filled]
+	t5 [label="Show Stock &
+Price Details" fillcolor=lightcyan shape=box style="rounded,filled"]
+	t6 [label="User Enters
+Quantity" fillcolor=wheat shape=box style="rounded,filled"]
+	t7 [label="Auto-Calculate
+Total Amount" fillcolor=wheat shape=box style="rounded,filled"]
+	t8 [label="Quantity
+Valid?" fillcolor=lightyellow shape=diamond style=filled]
+	t9 [label="Show Error:
+Invalid Quantity" fillcolor=lightcoral shape=box style="rounded,filled"]
+	t10 [label="Stock
+Sufficient?" fillcolor=lightyellow shape=diamond style=filled]
+	t11 [label="Show Error:
+Insufficient Stock" fillcolor=lightcoral shape=box style="rounded,filled"]
+	t12 [label="Create Transaction
+Object" fillcolor=wheat shape=box style="rounded,filled"]
+	t13 [label="Update Stock &
+Insert Transaction" fillcolor=lightgreen shape=cylinder style=filled]
+	t14 [label="Update Revenue
++ Success Message" fillcolor=palegreen shape=box style="rounded,filled"]
+	subgraph cluster_trans {
+		color=purple label="TRANSACTION FLOW" style=rounded
+		t1 -> t2
+		t2 -> t3
+		t3 -> t4
+		t4 -> t5 [label=Yes]
+		t4 -> t9 [label=No]
+		t5 -> t6
+		t6 -> t7
+		t7 -> t8
+		t8 -> t9 [label=No]
+		t9 -> t3
+		t8 -> t10 [label=Yes]
+		t10 -> t11 [label=No]
+		t11 -> t3
+		t10 -> t12 [label=Yes]
+		t12 -> t13
+		t13 -> t14
+	}
+	h1 [label="Transaction History
+Screen" fillcolor=lightcyan shape=box style="rounded,filled"]
+	h2 [label="Load Transactions
+JOIN Products" fillcolor=wheat shape=box style="rounded,filled"]
+	h3 [label="Transactions
+Exist?" fillcolor=lightyellow shape=diamond style=filled]
+	h4 [label="Display Transaction
+List (Sorted by Date)" fillcolor=lightcyan shape=box style="rounded,filled"]
+	h5 [label="Show Product Name
+Qty, Amount, Date" fillcolor=lightcyan shape=box style="rounded,filled"]
+	h6 [label="No Transactions
+Yet" fillcolor=lightcoral shape=box style="rounded,filled"]
+	subgraph cluster_history {
+		color=red label="TRANSACTION HISTORY FLOW" style=rounded
+		h1 -> h2
+		h2 -> h3
+		h3 -> h4 [label=Yes]
+		h4 -> h5
+		h3 -> h6 [label=No]
+	}
+	home -> v1 [label="View Products"]
+	home -> a1 [label="Add Product"]
+	home -> t1 [label="New Transaction"]
+	home -> h1 [label="View History"]
+	v4 -> e1 [label=Edit]
+	v4 -> d1 [label=Delete]
+	e7 -> v4 [style=dashed]
+	d4 -> v4 [style=dashed]
+	a8 -> home [label=Back color=gray style=dashed]
+	t14 -> home [label=Back color=gray style=dashed]
+	v6 -> home [label=Back color=gray style=dashed]
+	h5 -> home [label=Back color=gray style=dashed]
+	h6 -> home [label=Back color=gray style=dashed]
+}
